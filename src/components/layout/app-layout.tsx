@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { Sidebar } from "./sidebar";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
-import type { MockMeeting } from "@/types/meeting";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -24,7 +23,7 @@ export function AppLayout({
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-full bg-background">
+    <div className="flex h-dvh bg-background">
       {/* Desktop Sidebar */}
       <aside
         className="hidden md:flex flex-shrink-0 h-full"
@@ -41,7 +40,11 @@ export function AppLayout({
 
       {/* Mobile Sidebar via Sheet */}
       <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
-        <SheetContent side="left" className="p-0 w-[260px]">
+        <SheetContent
+          side="left"
+          className="gap-0 p-0 w-[min(260px,100vw)] max-w-[min(260px,100vw)] overflow-hidden"
+        >
+          <SheetTitle className="sr-only">Меню</SheetTitle>
           <Sidebar
             isCollapsed={false}
             onToggleCollapse={() => {}}
@@ -54,12 +57,13 @@ export function AppLayout({
               onNewMeeting();
               setIsMobileOpen(false);
             }}
+            scrollMode="all"
           />
         </SheetContent>
       </Sheet>
 
       {/* Main area */}
-      <div className="flex flex-col flex-1 min-w-0 h-full">
+      <div className="flex flex-col flex-1 min-w-0 h-full min-h-0">
         {/* Mobile header with hamburger */}
         <header className="md:hidden flex items-center h-14 px-4 border-b border-border bg-card shrink-0">
           <Button

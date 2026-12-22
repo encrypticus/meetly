@@ -15,6 +15,7 @@ interface SidebarProps {
   selectedMockId: string | null;
   onSelectMock: (id: string) => void;
   onNewMeeting: () => void;
+  scrollMode?: "history" | "all";
 }
 
 export function Sidebar({
@@ -23,12 +24,18 @@ export function Sidebar({
   selectedMockId,
   onSelectMock,
   onNewMeeting,
+  scrollMode = "history",
 }: SidebarProps) {
+  const scrollAll = scrollMode === "all";
+
   return (
     <div
       className={cn(
-        "flex flex-col h-full bg-sidebar border-r border-sidebar-border",
+        "flex flex-col h-full min-h-0 bg-sidebar border-r border-sidebar-border",
         "transition-all duration-200 ease-in-out",
+        scrollAll
+          ? "overflow-y-auto overscroll-contain"
+          : "overflow-hidden",
         isCollapsed ? "w-16" : "w-[260px]",
       )}
     >
@@ -116,7 +123,12 @@ export function Sidebar({
       <Separator className="bg-sidebar-border shrink-0" />
 
       {/* History */}
-      <div className="px-2 py-3 flex-1 overflow-y-auto min-h-0">
+      <div
+        className={cn(
+          "px-2 py-3",
+          scrollAll ? "shrink-0" : "flex-1 overflow-y-auto min-h-0",
+        )}
+      >
         <SidebarHistory
           isCollapsed={isCollapsed}
           selectedMockId={selectedMockId}
