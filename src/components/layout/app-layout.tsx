@@ -42,7 +42,7 @@ export function AppLayout({
       <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
         <SheetContent
           side="left"
-          className="gap-0 p-0 w-[min(260px,100vw)] max-w-[min(260px,100vw)] overflow-hidden"
+          className="gap-0 p-0 overflow-hidden data-[side=left]:w-[min(260px,100vw)] data-[side=left]:max-w-[min(260px,100vw)] data-[side=left]:sm:max-w-[min(260px,100vw)]"
         >
           <SheetTitle className="sr-only">Меню</SheetTitle>
           <Sidebar
@@ -58,6 +58,7 @@ export function AppLayout({
               setIsMobileOpen(false);
             }}
             scrollMode="all"
+            className="w-full border-r-0"
           />
         </SheetContent>
       </Sheet>

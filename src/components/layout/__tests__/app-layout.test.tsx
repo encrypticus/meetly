@@ -31,5 +31,8 @@ describe("AppLayout mobile menu", () => {
     expect(within(dialog).getByText("user@example.com")).toBeInTheDocument();
     expect(dialog.querySelector(".overflow-y-auto")).not.toBeNull();
     expect(document.querySelector("[data-slot='sheet-overlay']")).not.toBeNull();
+    expect(dialog.className).toContain("data-[side=left]:w-[min(260px,100vw)]");
+    expect(dialog.className).not.toContain("data-[side=left]:w-3/4");
+    expect(dialog.querySelector(".w-full")).not.toBeNull();
   });
 });

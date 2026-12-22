@@ -16,6 +16,7 @@ interface SidebarProps {
   onSelectMock: (id: string) => void;
   onNewMeeting: () => void;
   scrollMode?: "history" | "all";
+  className?: string;
 }
 
 export function Sidebar({
@@ -25,6 +26,7 @@ export function Sidebar({
   onSelectMock,
   onNewMeeting,
   scrollMode = "history",
+  className,
 }: SidebarProps) {
   const scrollAll = scrollMode === "all";
 
@@ -37,6 +39,7 @@ export function Sidebar({
           ? "overflow-y-auto overscroll-contain"
           : "overflow-hidden",
         isCollapsed ? "w-16" : "w-[260px]",
+        className,
       )}
     >
       {/* Header: logo + toggle */}
