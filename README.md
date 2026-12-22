@@ -18,7 +18,7 @@
 
 ## Требования для локального запуска
 
-- Node.js ≥ 20
+- Node.js ≥ 22.12
 - npm ≥ 10
 - API-ключ DeepSeek ([platform.deepseek.com](https://platform.deepseek.com/))
 
